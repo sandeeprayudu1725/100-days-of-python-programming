@@ -1,0 +1,7 @@
+order_id,customer_id,amount,status,email
+1001,C001,125.50,paid,alice@example.com
+1002,C002,0,pending,bob@example.com
+1003,C003,250.00,paid,charlie.example.com
+1004,C999,50,paid,dana@example.com
+1004,C001,75,failed,alice@example.com
+1006,,10,paid,eli@example.com
