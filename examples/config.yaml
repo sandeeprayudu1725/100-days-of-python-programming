@@ -1,0 +1,44 @@
+dataset_name: "example_orders"
+
+data_source:
+  path: "examples/orders.csv"
+  delimiter: "auto"
+  encoding: "auto"
+
+related_datasets:
+  customers:
+    path: "examples/customers.csv"
+    delimiter: "auto"
+    encoding: "auto"
+
+checks:
+  - name: "order_id_not_null"
+    type: "not_null"
+    column: "order_id"
+
+  - name: "order_id_unique"
+    type: "unique"
+    column: "order_id"
+
+  - name: "amount_between_0_10000"
+    type: "between"
+    column: "amount"
+    min: 0
+    max: 10000
+
+  - name: "status_allowed"
+    type: "in_set"
+    column: "status"
+    allowed: ["paid", "pending", "failed"]
+
+  - name: "email_format"
+    type: "regex"
+    column: "email"
+    pattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+
+  - name: "customer_id_fk"
+    type: "fk"
+    column: "customer_id"
+    ref_dataset: "customers"
+    ref_column: "customer_id"
+
