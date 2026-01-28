@@ -1,0 +1,7 @@
+streamlit
+polars
+pandas
+pyyaml
+xlsxwriter
+openpyxl
+pyarrow
